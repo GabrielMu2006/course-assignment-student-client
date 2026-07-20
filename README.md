@@ -61,19 +61,46 @@ macOS/Linux 用户可以进一步限制文件权限：
 chmod 600 .env
 ```
 
-### 启动
+### Windows 启动流程
 
-macOS：双击 `start.command`，或运行：
+1. 从 [python.org](https://www.python.org/downloads/windows/) 安装 Python 3.11 或更高版本。安装时建议勾选 **Add python.exe to PATH**。
+2. 解压项目或克隆仓库，然后进入项目目录。
+3. 打开 PowerShell，在项目目录中创建个人配置：
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+4. 在记事本中填写 `STUDENT_ID` 和 `STUDENT_SECRET`，保存并关闭。
+5. 双击 `start.bat`，或在 PowerShell 中运行：
+
+```powershell
+.\start.bat
+```
+
+脚本会自动寻找 `py` 或 `python`、创建 `.venv`、安装运行依赖并启动 Streamlit。浏览器通常会自动打开 `http://localhost:8501`。
+
+如果自动脚本无法运行，可以在 PowerShell 中手动执行：
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+使用 `python --version` 或 `py -3 --version` 可以检查 Python 版本。关闭应用时，在命令窗口按 `Ctrl+C`。
+如果系统没有 `py` 命令，但 `python --version` 显示 3.11 或更高版本，可将手动命令中的 `py -3` 替换为 `python`。
+
+### macOS 启动流程
+
+双击 `start.command`，或运行：
 
 ```bash
 ./start.command
 ```
 
-Windows：双击 `start.bat`。
-
-启动脚本会创建本地 `.venv`、安装 `requirements.txt` 中的运行依赖，并启动 Streamlit。浏览器通常会自动打开 `http://localhost:8501`。
-
-也可以手动启动：
+脚本会创建本地 `.venv`、安装运行依赖并启动 Streamlit。也可以手动启动：
 
 ```bash
 python -m venv .venv
@@ -178,19 +205,46 @@ On macOS or Linux, restrict access to the file with:
 chmod 600 .env
 ```
 
-### Run the application
+### Run on Windows
 
-On macOS, double-click `start.command` or run:
+1. Install Python 3.11 or newer from [python.org](https://www.python.org/downloads/windows/). Selecting **Add python.exe to PATH** is recommended.
+2. Extract the project or clone the repository, then open the project directory.
+3. Open PowerShell in that directory and create your personal configuration:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+4. Enter `STUDENT_ID` and `STUDENT_SECRET` in Notepad, save the file, and close it.
+5. Double-click `start.bat`, or run it from PowerShell:
+
+```powershell
+.\start.bat
+```
+
+The launcher detects either `py` or `python`, creates `.venv`, installs runtime dependencies, and starts Streamlit. Your browser normally opens `http://localhost:8501` automatically.
+
+If the launcher cannot run, use the manual PowerShell commands:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Use `python --version` or `py -3 --version` to check the installed Python version. Press `Ctrl+C` in the command window to stop the application.
+If `py` is unavailable but `python --version` reports Python 3.11 or newer, replace `py -3` with `python` in the manual commands.
+
+### Run on macOS
+
+Double-click `start.command` or run:
 
 ```bash
 ./start.command
 ```
 
-On Windows, double-click `start.bat`.
-
-The launcher creates a local `.venv`, installs the runtime dependencies from `requirements.txt`, and starts Streamlit. Your browser normally opens `http://localhost:8501` automatically.
-
-Manual setup is also supported:
+The launcher creates a local `.venv`, installs the runtime dependencies, and starts Streamlit. Manual setup is also supported:
 
 ```bash
 python -m venv .venv
