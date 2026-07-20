@@ -1,14 +1,33 @@
 @echo off
 setlocal
+chcp 65001 >nul
 cd /d "%~dp0"
 
+set "VENV_READY=false"
 if exist ".venv\Scripts\python.exe" (
   .venv\Scripts\python.exe -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)" >nul 2>nul
-  if not errorlevel 1 goto :python_ready
+  if not errorlevel 1 (
+    set "VENV_READY=true"
+    goto :python_ready
+  )
 )
 
-py -3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)" >nul 2>nul
-if errorlevel 1 (
+set "PYTHON_CMD="
+where py >nul 2>nul
+if not errorlevel 1 (
+  py -3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)" >nul 2>nul
+  if not errorlevel 1 set "PYTHON_CMD=py -3"
+)
+
+if not defined PYTHON_CMD (
+  where python >nul 2>nul
+  if not errorlevel 1 (
+    python -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)" >nul 2>nul
+    if not errorlevel 1 set "PYTHON_CMD=python"
+  )
+)
+
+if not defined PYTHON_CMD (
   echo 未找到 Python 3.11 或更高版本。请先从 python.org 安装新版 Python。
   pause
   exit /b 1
@@ -22,9 +41,14 @@ if not exist ".env" (
   exit /b 1
 )
 
-if not exist ".venv\Scripts\python.exe" (
+if "%VENV_READY%"=="false" (
+  if exist ".venv\Scripts\python.exe" (
+    echo 现有 .venv 的 Python 版本低于 3.11。请删除 .venv 文件夹后重新运行。
+    pause
+    exit /b 1
+  )
   echo 正在创建本地 Python 环境…
-  py -3 -m venv .venv
+  %PYTHON_CMD% -m venv .venv
   if errorlevel 1 goto :failure
 )
 
